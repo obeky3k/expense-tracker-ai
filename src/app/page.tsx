@@ -8,12 +8,14 @@ import RecentExpenses from '@/components/dashboard/recent-expenses';
 import SpendingTrends from '@/components/charts/spending-trends';
 import CategoryPieChart from '@/components/charts/category-pie-chart';
 import { formatCurrency } from '@/lib/utils';
+import { ExpenseStorage } from '@/lib/storage';
 import {
   DollarSign,
   Calendar,
   TrendingUp,
   ShoppingBag,
   BarChart3,
+  Download,
 } from 'lucide-react';
 
 export default function Dashboard() {
@@ -30,6 +32,10 @@ export default function Dashboard() {
     : monthlyChange < 0
     ? `${monthlyChange.toFixed(1)}% from last month`
     : 'No change from last month';
+
+  const handleExportData = () => {
+    ExpenseStorage.downloadCsv(expenses);
+  };
 
   if (loading) {
     return (
@@ -60,11 +66,23 @@ export default function Dashboard() {
   return (
     <MainLayout>
       <div className="space-y-6">
-        <div className="flex items-center space-x-3">
-          <div className="bg-primary-600 rounded-lg p-2">
-            <BarChart3 className="h-5 w-5 text-white" />
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <div className="bg-primary-600 rounded-lg p-2">
+              <BarChart3 className="h-5 w-5 text-white" />
+            </div>
+            <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+
+          {expenses.length > 0 && (
+            <button
+              onClick={handleExportData}
+              className="flex items-center space-x-2 px-4 py-2 bg-success-600 text-white rounded-lg hover:bg-success-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-success-500 focus:ring-offset-2"
+            >
+              <Download className="h-4 w-4" />
+              <span>Export Data</span>
+            </button>
+          )}
         </div>
 
         {/* Summary Cards */}
