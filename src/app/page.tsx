@@ -14,6 +14,10 @@ import {
   TrendingUp,
   ShoppingBag,
   BarChart3,
+  Cloud,
+  Zap,
+  Share2,
+  ChevronRight,
 } from 'lucide-react';
 
 export default function Dashboard() {
@@ -104,6 +108,56 @@ export default function Dashboard() {
           <RecentExpenses expenses={expenses} />
           <CategoryBreakdown expenses={expenses} />
         </div>
+
+        {/* Export Center CTA */}
+        {expenses.length > 0 && (
+          <div className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-blue-700 rounded-2xl shadow-xl">
+            <div className="absolute inset-0 bg-black/10"></div>
+            <div className="relative px-8 py-12">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-6">
+                  <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4">
+                    <Cloud className="h-16 w-16 text-white" />
+                  </div>
+                  <div className="text-white">
+                    <h3 className="text-3xl font-bold mb-2">Introducing Export Center</h3>
+                    <p className="text-indigo-100 text-lg mb-4 max-w-2xl">
+                      Your cloud-connected data hub. Export, share, and sync your expenses across all your favorite tools with professional templates and team collaboration.
+                    </p>
+                    <div className="flex items-center space-x-6 text-sm">
+                      <div className="flex items-center space-x-2">
+                        <Zap className="h-5 w-5 text-yellow-300" />
+                        <span>Multiple Export Formats</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Share2 className="h-5 w-5 text-green-300" />
+                        <span>Team Collaboration</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Calendar className="h-5 w-5 text-blue-300" />
+                        <span>Automated Scheduling</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-col space-y-3">
+                  <a
+                    href="/export-center"
+                    className="bg-white text-indigo-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-indigo-50 transition-colors duration-200 shadow-lg hover:shadow-xl flex items-center space-x-3 group"
+                  >
+                    <span>Launch Export Center</span>
+                    <ChevronRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                  <div className="text-center">
+                    <span className="bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-sm font-bold">
+                      ✨ NEW FEATURE
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </MainLayout>
   );

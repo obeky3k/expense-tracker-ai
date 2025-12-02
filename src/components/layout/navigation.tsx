@@ -3,12 +3,13 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, DollarSign, BarChart3, List, Plus } from 'lucide-react';
+import { Menu, X, DollarSign, BarChart3, List, Plus, Cloud } from 'lucide-react';
 
 const navigation = [
   { name: 'Dashboard', href: '/', icon: BarChart3 },
   { name: 'Expenses', href: '/expenses', icon: List },
   { name: 'Add Expense', href: '/add', icon: Plus },
+  { name: 'Export Center', href: '/export-center', icon: Cloud, badge: 'NEW' },
 ];
 
 export default function Navigation() {
@@ -46,6 +47,11 @@ export default function Navigation() {
                   >
                     <Icon className="h-4 w-4 mr-2" />
                     {item.name}
+                    {(item as any).badge && (
+                      <span className="ml-2 bg-blue-500 text-white text-xs px-2 py-1 rounded-full font-medium">
+                        {(item as any).badge}
+                      </span>
+                    )}
                   </Link>
                 );
               })}
@@ -87,6 +93,11 @@ export default function Navigation() {
                 >
                   <Icon className="h-5 w-5 mr-3" />
                   {item.name}
+                  {(item as any).badge && (
+                    <span className="ml-2 bg-blue-500 text-white text-xs px-2 py-1 rounded-full font-medium">
+                      {(item as any).badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}
